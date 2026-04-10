@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FaithConnect – Christian Singles Nigeria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose:#c2185b; --rose-light:#f8bbd0; --rose-dark:#880e4f;
+  --gold:#f59e0b; --gold-light:#fef3c7;
+  --purple:#6d28d9; --purple-light:#ede9fe;
+  --green:#16a34a; --green-light:#dcfce7;
+  --bg:#fdf6f9; --surface:#fff; --surface2:#fdf2f7;
+  --text:#1a0a10; --text2:#6b3a52; --text3:#b07a93;
+  --border:#f0d6e4;
+  --shadow:0 4px 24px rgba(194,24,91,0.08);
+  --font-body:'DM Sans',sans-serif;
+  --font-display:'Playfair Display',serif;
+  --tab-h:68px; --header-h:58px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);font-family:var(--font-body);max-width:430px;margin:0 auto;min-height:100vh;overflow-x:hidden;color:var(--text);}
+
+/* ===== AUTH ===== */
+#auth-screen{min-height:100vh;background:linear-gradient(160deg,#880e4f 0%,#c2185b 45%,#f06292 80%,#fce4ec 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 40px;position:relative;overflow:hidden;}
+.auth-blob{position:absolute;border-radius:50%;background:rgba(255,255,255,0.1);}
+.auth-blob1{width:200px;height:200px;top:-60px;right:-60px;}
+.auth-blob2{width:140px;height:140px;bottom:120px;left:-40px;}
+.auth-blob3{width:80px;height:80px;top:180px;left:30px;background:rgba(255,255,255,0.07);}
+.auth-top{text-align:center;padding:60px 0 36px;z-index:1;}
+.auth-top .cross{font-size:48px;color:rgba(255,255,255,0.4);display:block;margin-bottom:12px;}
+.auth-top h1{font-family:var(--font-display);font-size:32px;color:#fff;font-weight:600;}
+.auth-top p{color:rgba(255,255,255,0.72);font-size:14px;margin-top:6px;}
+
+/* Steps */
+.auth-step{display:none;background:#fff;border-radius:28px 28px 0 0;padding:28px 22px 32px;width:100%;box-shadow:0 -8px 40px rgba(136,14,79,0.2);z-index:2;}
+.auth-step.active{display:block;}
+.step-indicator{display:flex;gap:6px;margin-bottom:20px;justify-content:center;}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);}
+.step-dot.done{background:var(--rose);}
+.auth-step h2{font-family:var(--font-display);font-size:20px;color:var(--rose-dark);margin-bottom:4px;}
+.auth-step .sub{font-size:13px;color:var(--text3);margin-bottom:18px;}
+.auth-input{width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:13px;font-family:var(--font-body);font-size:15px;color:var(--text);background:var(--bg);margin-bottom:11px;outline:none;transition:border-color .2s;}
+.auth-input:focus{border-color:var(--rose);}
+.auth-select{width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:13px;font-family:var(--font-body);font-size:15px;color:var(--text);background:var(--bg);margin-bottom:11px;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c2185b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+
+/* Church grid picker */
+.church-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.church-option{border:1.5px solid var(--border);border-radius:14px;padding:11px 10px;cursor:pointer;text-align:center;transition:all .15s;background:var(--bg);}
+.church-option.selected{border-color:var(--rose);background:var(--surface2);}
+.church-option .ch-icon{font-size:22px;margin-bottom:4px;}
+.church-option .ch-name{font-size:12px;font-weight:600;color:var(--text2);}
+.church-option .ch-tag{font-size:10px;color:var(--text3);margin-top:2px;}
+.church-option.selected .ch-name{color:var(--rose-dark);}
+
+/* Gender pills */
+.gender-row{display:flex;gap:10px;margin-bottom:14px;}
+.gender-pill{flex:1;padding:13px;border:1.5px solid var(--border);border-radius:13px;text-align:center;cursor:pointer;background:var(--bg);transition:all .15s;}
+.gender-pill.selected{border-color:var(--rose);background:var(--surface2);}
+.gender-pill .gp-icon{font-size:24px;display:block;margin-bottom:4px;}
+.gender-pill .gp-label{font-size:13px;font-weight:600;color:var(--text2);}
+.gender-pill.selected .gp-label{color:var(--rose-dark);}
+
+.auth-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--rose-dark),var(--rose));color:#fff;border:none;border-radius:13px;font-family:var(--font-body);font-size:16px;font-weight:600;cursor:pointer;margin-top:4px;}
+.auth-btn-outline{width:100%;padding:12px;background:transparent;color:var(--text3);border:none;font-family:var(--font-body);font-size:14px;cursor:pointer;margin-top:6px;}
+.auth-terms{text-align:center;font-size:11px;color:var(--text3);margin-top:10px;line-height:1.6;}
+.auth-terms span{color:var(--rose);}
+
+/* ===== APP ===== */
+#app{display:none;min-height:100vh;padding-bottom:var(--tab-h);}
+
+/* HEADER */
+.app-header{position:sticky;top:0;z-index:100;background:var(--surface);height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--border);}
+.header-logo{font-family:var(--font-display);font-size:19px;color:var(--rose-dark);font-weight:600;}
+.header-logo span{color:var(--rose);}
+.header-right{display:flex;align-items:center;gap:8px;}
+.hdr-btn{width:36px;height:36px;border-radius:50%;background:var(--surface2);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;}
+.hdr-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;background:var(--rose);border-radius:50%;border:2px solid #fff;}
+.header-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;cursor:pointer;}
+
+/* TAB BAR */
+.tab-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:var(--tab-h);background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 4px 8px;z-index:100;}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border:none;background:none;cursor:pointer;border-radius:12px;transition:background .15s;position:relative;}
+.tab-btn.active{background:var(--surface2);}
+.tab-icon{font-size:20px;line-height:1;}
+.tab-label{font-size:10px;font-weight:500;color:var(--text3);letter-spacing:.3px;}
+.tab-btn.active .tab-label{color:var(--rose);}
+.tab-badge{position:absolute;top:4px;right:18px;min-width:16px;height:16px;background:var(--rose);color:#fff;border-radius:8px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff;}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ===== COMMUNITY / FEED PAGE ===== */
+.feed-page{padding-bottom:8px;}
+
+/* Reels row */
+.reels-section{padding:0 0 0;margin-bottom:0;}
+.reels-scroll{display:flex;gap:10px;overflow-x:auto;padding:12px 14px 8px;scrollbar-width:none;}
+.reels-scroll::-webkit-scrollbar{display:none;}
+.reel-item{flex-shrink:0;width:88px;cursor:pointer;position:relative;}
+.reel-thumb{width:88px;height:140px;border-radius:14px;overflow:hidden;position:relative;}
+.reel-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;}
+.reel-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 50%);}
+.reel-play{position:absolute;top:8px;left:8px;width:22px;height:22px;background:rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;}
+.reel-add-btn{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:26px;height:26px;background:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;border:3px solid #fff;}
+.reel-label{text-align:center;font-size:11px;font-weight:500;color:var(--text2);margin-top:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.reel-views{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10px;color:rgba(255,255,255,.85);font-weight:600;}
+
+/* Add your reel button */
+.reel-item.add-reel .reel-thumb{border:2px dashed var(--border);background:var(--surface);}
+.reel-item.add-reel .reel-bg{font-size:28px;color:var(--text3);}
+
+/* Divider */
+.feed-divider{height:8px;background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+
+/* What's on your mind */
+.composer-card{background:var(--surface);padding:14px 16px;border-bottom:1px solid var(--border);}
+.composer-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.composer-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff;flex-shrink:0;}
+.composer-input-fake{flex:1;padding:11px 16px;background:var(--bg);border-radius:22px;font-size:14px;color:var(--text3);cursor:pointer;border:1px solid var(--border);}
+.composer-actions{display:flex;gap:0;border-top:1px solid var(--border);padding-top:10px;margin-top:2px;}
+.composer-act-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 4px;border:none;background:none;cursor:pointer;font-size:12px;font-weight:600;color:var(--text2);border-radius:8px;}
+.composer-act-btn:active{background:var(--surface2);}
+
+/* Feed tabs */
+.feed-tabs{display:flex;padding:0 14px;gap:0;border-bottom:1px solid var(--border);background:var(--surface);overflow-x:auto;scrollbar-width:none;}
+.feed-tabs::-webkit-scrollbar{display:none;}
+.feed-tab{flex-shrink:0;padding:10px 14px;font-size:13px;font-weight:600;color:var(--text3);border:none;background:none;cursor:pointer;border-bottom:2.5px solid transparent;transition:all .15s;}
+.feed-tab.active{color:var(--rose);border-bottom-color:var(--rose);}
+
+/* Post card */
+.post-card{background:var(--surface);margin-bottom:8px;border-bottom:1px solid var(--border);}
+.post-header{display:flex;align-items:flex-start;gap:10px;padding:14px 14px 8px;}
+.post-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--rose-light),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.post-info{flex:1;}
+.post-name{font-weight:600;font-size:14px;color:var(--text);display:flex;align-items:center;gap:5px;}
+.post-verified{font-size:12px;color:var(--rose);}
+.post-meta{font-size:12px;color:var(--text3);margin-top:1px;}
+.post-more-btn{background:none;border:none;font-size:20px;color:var(--text3);cursor:pointer;padding:0 4px;}
+.post-body{padding:0 14px 10px;font-size:14px;color:var(--text2);line-height:1.6;}
+.post-verse{margin:8px 0;padding:11px 14px;background:var(--purple-light);border-left:3px solid var(--purple);border-radius:10px;font-size:13px;color:var(--purple);font-style:italic;line-height:1.6;}
+.post-img-block{width:100%;background:linear-gradient(135deg,#fce4ec,#f8bbd0,#e8d5f0);height:200px;display:flex;align-items:center;justify-content:center;font-size:64px;}
+.post-reactions-row{padding:6px 14px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.post-reactions-left{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text3);}
+.reaction-emojis{display:flex;}
+.reaction-emoji{width:20px;height:20px;border-radius:50%;border:2px solid #fff;font-size:12px;display:flex;align-items:center;justify-content:center;margin-left:-4px;}
+.reaction-emoji:first-child{margin-left:0;}
+.post-actions{display:flex;padding:2px 8px;}
+.post-act-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);border-radius:8px;}
+.post-act-btn:active{background:var(--surface2);}
+.post-act-btn.liked{color:var(--rose);}
+
+/* Prayer request special card */
+.prayer-card{background:linear-gradient(135deg,#6d28d9,#7c3aed);border-radius:0;margin-bottom:8px;padding:18px 16px;}
+.prayer-card .prayer-title{font-family:var(--font-display);font-size:16px;color:#fff;margin-bottom:4px;}
+.prayer-card .prayer-text{font-size:13px;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:12px;}
+.prayer-btn{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;}
+
+/* Event card */
+.event-strip{background:var(--surface);margin-bottom:8px;padding:14px 16px;border-bottom:1px solid var(--border);}
+.event-strip h4{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text3);margin-bottom:10px;}
+.event-item{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);}
+.event-item:last-child{border-bottom:none;}
+.event-date-box{width:42px;height:42px;border-radius:10px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+.event-date-box .ev-day{font-size:16px;font-weight:700;color:var(--rose);line-height:1;}
+.event-date-box .ev-mon{font-size:9px;font-weight:600;color:var(--text3);text-transform:uppercase;}
+.event-info .ev-name{font-size:14px;font-weight:600;color:var(--text);}
+.event-info .ev-loc{font-size:12px;color:var(--text3);}
+.event-going-btn{margin-left:auto;padding:6px 14px;border-radius:20px;border:1.5px solid var(--rose);background:none;color:var(--rose);font-size:12px;font-weight:600;cursor:pointer;}
+.event-going-btn.going{background:var(--rose);color:#fff;}
+
+/* ===== SWIPE PAGE ===== */
+.swipe-page{padding:12px 14px 0;}
+.swipe-filter{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none;}
+.swipe-filter::-webkit-scrollbar{display:none;}
+.filter-chip{white-space:nowrap;padding:7px 13px;border-radius:20px;border:1.5px solid var(--border);font-size:12px;font-weight:500;color:var(--text2);background:var(--surface);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px;}
+.filter-chip.active{background:var(--rose);border-color:var(--rose);color:#fff;}
+
+.card-stack{position:relative;height:480px;margin-bottom:16px;}
+.profile-card{position:absolute;inset:0;background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s;}
+.profile-card.back{transform:scale(0.94) translateY(14px);z-index:1;}
+.profile-card.back2{transform:scale(0.88) translateY(28px);z-index:0;}
+.profile-card.front{z-index:2;}
+.profile-card.swiped-right{transform:translateX(120%) rotate(20deg);opacity:0;}
+.profile-card.swiped-left{transform:translateX(-120%) rotate(-20deg);opacity:0;}
+.card-photo-ph{width:100%;height:290px;display:flex;align-items:center;justify-content:center;font-size:72px;}
+.card-verified{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.9);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--rose);}
+.card-online-badge{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.9);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:4px;}
+.online-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;}
+.card-body{padding:14px 16px 10px;}
+.card-name{font-family:var(--font-display);font-size:21px;font-weight:600;}
+.card-age{font-size:14px;color:var(--text2);font-weight:400;margin-left:5px;}
+.card-loc{font-size:12px;color:var(--text3);margin:3px 0 8px;}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+.ctag{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.ctag.faith{background:var(--purple-light);color:var(--purple);}
+.ctag.church{background:var(--gold-light);color:#92400e;}
+.ctag.intent{background:var(--green-light);color:var(--green);}
+.card-bio{font-size:13px;color:var(--text2);line-height:1.55;}
+.like-flash,.nope-flash{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:10px 24px;border-radius:14px;font-family:var(--font-display);font-size:28px;font-weight:600;z-index:10;opacity:0;transition:opacity .2s;pointer-events:none;}
+.like-flash{background:rgba(194,24,91,.85);color:#fff;border:3px solid #fff;}
+.nope-flash{background:rgba(80,80,80,.8);color:#fff;border:3px solid #ccc;}
+.like-flash.show,.nope-flash.show{opacity:1;}
+.card-actions{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 14px 16px;}
+.act-btn{border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s;box-shadow:0 4px 14px rgba(0,0,0,.1);}
+.act-btn:active{transform:scale(.9);}
+.btn-skip{width:54px;height:54px;font-size:22px;background:#fff;border:2px solid #eee;}
+.btn-like{width:64px;height:64px;font-size:26px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));}
+.btn-super{width:50px;height:50px;font-size:20px;background:linear-gradient(135deg,#fbbf24,#f59e0b);}
+.btn-boost{width:46px;height:46px;font-size:18px;background:linear-gradient(135deg,var(--purple-light),var(--purple));color:#fff;}
+
+/* ===== MATCHES/CHAT PAGE ===== */
+.messages-page{padding:12px 14px 0;}
+.messages-page h2{font-family:var(--font-display);font-size:21px;margin-bottom:12px;}
+.section-label{font-size:11px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:var(--text3);margin:0 0 10px;}
+.new-matches-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none;}
+.new-matches-row::-webkit-scrollbar{display:none;}
+.match-circle-item{flex-shrink:0;text-align:center;cursor:pointer;}
+.match-ring{width:62px;height:62px;border-radius:50%;padding:3px;margin-bottom:5px;}
+.match-ring.new-{background:linear-gradient(135deg,var(--rose),var(--gold));}
+.match-ring-inner{width:100%;height:100%;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid #fff;}
+.match-nm{font-size:11px;color:var(--text2);font-weight:500;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.convo-list{display:flex;flex-direction:column;gap:2px;}
+.convo-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;cursor:pointer;}
+.convo-item:active{background:var(--surface2);}
+.convo-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rose-light),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;position:relative;}
+.convo-on{position:absolute;bottom:1px;right:1px;width:12px;height:12px;background:#22c55e;border-radius:50%;border:2px solid #fff;}
+.convo-info{flex:1;overflow:hidden;}
+.convo-name-row{display:flex;justify-content:space-between;margin-bottom:2px;}
+.convo-name{font-weight:600;font-size:14px;color:var(--text);}
+.convo-time{font-size:11px;color:var(--text3);}
+.convo-preview{font-size:13px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.convo-preview.unread{color:var(--rose);font-weight:600;}
+.unread-badge{min-width:19px;height:19px;background:var(--rose);color:#fff;border-radius:10px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;}
+
+/* ===== CHAT MODAL ===== */
+.chat-modal{display:none;position:fixed;inset:0;z-index:150;background:var(--bg);flex-direction:column;max-width:430px;left:50%;transform:translateX(-50%);}
+.chat-modal.show{display:flex;}
+.chat-hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.chat-back-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--surface2);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.chat-hdr-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--rose-light),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.chat-hdr-info .cn{font-weight:600;font-size:14px;color:var(--text);}
+.chat-hdr-info .cs{font-size:12px;color:#22c55e;}
+.chat-hdr-acts{margin-left:auto;display:flex;gap:7px;}
+.chat-hdr-act{width:34px;height:34px;border-radius:50%;border:none;background:var(--surface2);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;}
+.msg-bub{max-width:75%;padding:9px 13px;border-radius:17px;font-size:14px;line-height:1.5;}
+.msg-in{background:var(--surface);color:var(--text);border-bottom-left-radius:4px;align-self:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.msg-out{background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border-bottom-right-radius:4px;align-self:flex-end;}
+.msg-time{font-size:10px;color:var(--text3);padding:0 4px;}
+.msg-time.r{text-align:right;}
+.msg-date-sep{text-align:center;font-size:11px;color:var(--text3);padding:6px 0;font-weight:500;}
+.typing-bub{background:var(--surface);border-radius:17px;border-bottom-left-radius:4px;padding:11px 14px;display:inline-flex;gap:4px;align-self:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--text3);animation:tb 1.2s infinite;}
+.tdot:nth-child(2){animation-delay:.2s;}
+.tdot:nth-child(3){animation-delay:.4s;}
+@keyframes tb{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+.chat-input-area{background:var(--surface);border-top:1px solid var(--border);padding:9px 12px 20px;display:flex;align-items:center;gap:7px;flex-shrink:0;}
+.chat-media-btn{width:38px;height:38px;border-radius:50%;border:none;background:var(--surface2);font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.chat-txt-inp{flex:1;padding:9px 15px;border:1.5px solid var(--border);border-radius:22px;font-family:var(--font-body);font-size:14px;outline:none;background:var(--bg);color:var(--text);}
+.chat-txt-inp:focus{border-color:var(--rose);}
+.chat-send{width:40px;height:40px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.chat-send:active{transform:scale(.9);}
+
+/* ===== MATCH POPUP ===== */
+.match-popup{display:none;position:fixed;inset:0;z-index:200;background:rgba(136,14,79,.93);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;max-width:430px;left:50%;transform:translateX(-50%);}
+.match-popup.show{display:flex;}
+.match-popup h2{font-family:var(--font-display);font-size:34px;color:#fff;margin-bottom:6px;}
+.match-popup p{color:rgba(255,255,255,.8);font-size:14px;margin-bottom:24px;}
+.match-avs{display:flex;align-items:center;justify-content:center;margin-bottom:26px;}
+.match-av{width:80px;height:80px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:36px;background:linear-gradient(135deg,var(--rose-light),var(--gold-light));}
+.match-heart-sep{font-size:24px;background:#fff;border-radius:50%;padding:4px;margin:0 -8px;z-index:1;}
+.mpop-btn{width:100%;padding:14px;border-radius:13px;border:none;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;margin-bottom:9px;}
+.mpop-btn.primary{background:#fff;color:var(--rose-dark);}
+.mpop-btn.sec{background:transparent;color:rgba(255,255,255,.7);border:1.5px solid rgba(255,255,255,.3);}
+
+/* ===== POST COMPOSER MODAL ===== */
+.composer-modal{display:none;position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.4);align-items:flex-end;max-width:430px;left:50%;transform:translateX(-50%);}
+.composer-modal.show{display:flex;}
+.composer-sheet{background:var(--surface);border-radius:24px 24px 0 0;padding:20px 18px 32px;width:100%;}
+.composer-sheet h3{font-family:var(--font-display);font-size:18px;margin-bottom:16px;color:var(--text);}
+.composer-user-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.comp-privacy{padding:4px 10px;background:var(--surface2);border-radius:20px;font-size:12px;font-weight:600;color:var(--text2);border:1px solid var(--border);cursor:pointer;}
+.comp-textarea{width:100%;border:none;outline:none;font-family:var(--font-body);font-size:15px;color:var(--text);resize:none;min-height:100px;background:transparent;line-height:1.6;}
+.comp-placeholder{color:var(--text3);}
+.comp-toolbar{display:flex;gap:8px;padding:12px 0 0;border-top:1px solid var(--border);margin-top:10px;}
+.comp-tool-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:none;background:none;cursor:pointer;border-radius:10px;}
+.comp-tool-btn:active{background:var(--surface2);}
+.comp-tool-icon{font-size:20px;}
+.comp-tool-label{font-size:10px;color:var(--text3);font-weight:500;}
+.comp-post-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--rose-dark),var(--rose));color:#fff;border:none;border-radius:13px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;margin-top:14px;}
+.comp-close{position:absolute;top:18px;right:18px;background:var(--surface2);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.composer-sheet{position:relative;}
+
+/* ===== PROFILE PAGE ===== */
+.profile-page-hdr{background:linear-gradient(160deg,var(--rose-dark),var(--rose));margin:0;padding:24px 18px 60px;position:relative;overflow:hidden;}
+.profile-page-hdr::after{content:'✝';position:absolute;bottom:-10px;right:18px;font-size:80px;color:rgba(255,255,255,.1);}
+.prof-av{width:82px;height:82px;border-radius:50%;background:linear-gradient(135deg,#fff,var(--rose-light));display:flex;align-items:center;justify-content:center;font-size:38px;border:4px solid rgba(255,255,255,.4);margin-bottom:10px;}
+.prof-name{font-family:var(--font-display);font-size:22px;color:#fff;font-weight:600;}
+.prof-sub{color:rgba(255,255,255,.72);font-size:13px;margin-top:3px;}
+.prof-stats{display:flex;background:var(--surface);margin:0 14px;border-radius:18px;padding:14px;gap:0;margin-top:-30px;position:relative;z-index:2;margin-bottom:18px;box-shadow:var(--shadow);}
+.prof-stat{flex:1;text-align:center;}
+.prof-stat+.prof-stat{border-left:1px solid var(--border);}
+.stat-n{font-family:var(--font-display);font-size:20px;color:var(--rose-dark);font-weight:600;}
+.stat-l{font-size:11px;color:var(--text3);margin-top:1px;}
+.prof-body{padding:0 14px 80px;}
+.prof-section{margin-bottom:18px;}
+.prof-section h3{font-size:12px;font-weight:600;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;}
+.prof-info-item{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--surface);border-radius:12px;margin-bottom:7px;}
+.pii-icon{font-size:17px;width:20px;text-align:center;}
+.pii-label{font-size:12px;color:var(--text3);}
+.pii-val{font-size:14px;font-weight:500;color:var(--text);}
+.edit-prof-btn{width:100%;padding:13px;border-radius:13px;border:2px solid var(--rose);background:transparent;color:var(--rose);font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:9px;}
+.premium-btn{width:100%;padding:13px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--gold),#f59e0b);color:#7c2d12;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:18px;}
+
+/* ===== DISCOVER PAGE ===== */
+.discover-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px;}
+.discover-header h2{font-family:var(--font-display);font-size:21px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:calc(var(--tab-h) + 14px);left:50%;transform:translateX(-50%) translateY(16px);background:rgba(26,10,16,.9);color:#fff;padding:9px 18px;border-radius:22px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:all .25s;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp .35s ease forwards;}
+
+::-webkit-scrollbar{width:0;}
+</style>
+</head>
+<body>
+
+<!-- ===== AUTH ===== -->
+<div id="auth-screen">
+  <div class="auth-blob auth-blob1"></div>
+  <div class="auth-blob auth-blob2"></div>
+  <div class="auth-blob auth-blob3"></div>
+  <div class="auth-top">
+    <span class="cross">✝</span>
+    <h1>FaithConnect</h1>
+    <p>Where faith meets love · Nigeria</p>
+  </div>
+
+  <!-- Step 1: Name & City -->
+  <div class="auth-step active" id="step1">
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot"></div><div class="step-dot"></div>
+    </div>
+    <h2>Let's start 🙏</h2>
+    <p class="sub">Tell us about yourself</p>
+    <input id="auth-name" class="auth-input" placeholder="Your first name" maxlength="24">
+    <input id="auth-age" class="auth-input" placeholder="Your age" type="number" min="18" max="70">
+    <select id="auth-city" class="auth-select">
+      <option value="">Select your city</option>
+      <option>Lagos</option><option>Abuja</option><option>Port Harcourt</option>
+      <option>Ibadan</option><option>Enugu</option><option>Kano</option>
+      <option>Benin City</option><option>Kaduna</option><option>Owerri</option><option>Warri</option>
+    </select>
+    <div class="gender-row">
+      <div class="gender-pill" onclick="selectGender(this,'Brother')" id="gpM">
+        <span class="gp-icon">👨</span><span class="gp-label">Brother</span>
+      </div>
+      <div class="gender-pill" onclick="selectGender(this,'Sister')" id="gpF">
+        <span class="gp-icon">👩</span><span class="gp-label">Sister</span>
+      </div>
+    </div>
+    <button class="auth-btn" onclick="goStep(2)">Continue →</button>
+  </div>
+
+  <!-- Step 2: Church -->
+  <div class="auth-step" id="step2">
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot"></div>
+    </div>
+    <h2>Your church home ⛪</h2>
+    <p class="sub">Pick the one that describes you best</p>
+    <div class="church-grid" id="church-grid">
+      <div class="church-option" onclick="selectChurch(this,'RCCG')"><div class="ch-icon">🔥</div><div class="ch-name">RCCG</div><div class="ch-tag">Pentecostal</div></div>
+      <div class="church-option" onclick="selectChurch(this,'Winners Chapel')"><div class="ch-icon">🏆</div><div class="ch-name">Winners Chapel</div><div class="ch-tag">Pentecostal</div></div>
+      <div class="church-option" onclick="selectChurch(this,'Catholic')"><div class="ch-icon">✝️</div><div class="ch-name">Catholic</div><div class="ch-tag">Catholic</div></div>
+      <div class="church-option" onclick="selectChurch(this,'Anglican')"><div class="ch-icon">📖</div><div class="ch-name">Anglican</div><div class="ch-tag">Protestant</div></div>
+      <div class="church-option" onclick="selectChurch(this,'Mountain of Fire')"><div class="ch-icon">⛰️</div><div class="ch-name">Mtn of Fire</div><div class="ch-tag">Pentecostal</div></div>
+      <div class="church-option" onclick="selectChurch(this,'Deeper Life')"><div class="ch-icon">🕊️</div><div class="ch-name">Deeper Life</div><div class="ch-tag">Holiness</div></div>
+      <div class="church-option" onclick="selectChurch(this,'Baptist')"><div class="ch-icon">💧</div><div class="ch-name">Baptist</div><div class="ch-tag">Baptist</div></div>
+      <div class="church-option" onclick="selectChurch(this,'CAC')"><div class="ch-icon">🌿</div><div class="ch-name">CAC</div><div class="ch-tag">Aladura</div></div>
+      <div class="church-option" onclick="selectChurch(this,'ECWA')"><div class="ch-icon">🌍</div><div class="ch-name">ECWA</div><div class="ch-tag">Evangelical</div></div>
+      <div class="church-option" onclick="selectChurch(this,'Others')"><div class="ch-icon">😊</div><div class="ch-name">Others</div><div class="ch-tag">Any denomination</div></div>
+    </div>
+    <button class="auth-btn" onclick="goStep(3)">Continue →</button>
+    <button class="auth-btn-outline" onclick="goStep(1)">← Back</button>
+  </div>
+
+  <!-- Step 3: Looking for -->
+  <div class="auth-step" id="step3">
+    <div class="step-indicator">
+      <div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot done"></div>
+    </div>
+    <h2>Your intention 💍</h2>
+    <p class="sub">What are you believing God for?</p>
+    <div class="church-grid">
+      <div class="church-option" onclick="selectIntent(this,'Marriage-minded')"><div class="ch-icon">💍</div><div class="ch-name">Marriage</div><div class="ch-tag">Serious relationship</div></div>
+      <div class="church-option" onclick="selectIntent(this,'Friendship first')"><div class="ch-icon">🤝</div><div class="ch-name">Friendship</div><div class="ch-tag">See where God leads</div></div>
+      <div class="church-option" onclick="selectIntent(this,'Prayer partner')"><div class="ch-icon">🙏</div><div class="ch-name">Prayer partner</div><div class="ch-tag">Spiritual accountability</div></div>
+      <div class="church-option" onclick="selectIntent(this,'Open to God\'s plan')"><div class="ch-icon">🕊️</div><div class="ch-name">Open to God</div><div class="ch-tag">Whatever He wills</div></div>
+    </div>
+    <button class="auth-btn" onclick="doLogin()">Join FaithConnect ✝</button>
+    <button class="auth-btn-outline" onclick="goStep(2)">← Back</button>
+    <p class="auth-terms">By joining you agree to our <span>Terms</span> & <span>Privacy Policy</span>.</p>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app">
+  <header class="app-header">
+    <div class="header-logo">Faith<span>Connect</span></div>
+    <div class="header-right">
+      <button class="hdr-btn" onclick="showToast('Search coming soon!')">🔍</button>
+      <button class="hdr-btn" id="notif-btn" onclick="showToast('No new notifications')">🔔<span class="hdr-dot"></span></button>
+      <div class="header-av" id="header-av" onclick="switchTabByName('profile')"></div>
+    </div>
+  </header>
+
+  <!-- COMMUNITY (feed) page – default home -->
+  <div id="page-feed" class="page active feed-page">
+    <!-- Reels -->
+    <div class="reels-section">
+      <div class="reels-scroll" id="reels-row"></div>
+    </div>
+    <div class="feed-divider"></div>
+
+    <!-- What's on your mind composer -->
+    <div class="composer-card">
+      <div class="composer-top">
+        <div class="composer-av" id="feed-user-av"></div>
+        <div class="composer-input-fake" onclick="openComposer()">What's on your mind? 🙏</div>
+      </div>
+      <div class="composer-actions">
+        <button class="composer-act-btn" onclick="openComposerWith('prayer')">🙏 Pray</button>
+        <button class="composer-act-btn" onclick="openComposerWith('verse')">📖 Verse</button>
+        <button class="composer-act-btn" onclick="openComposerWith('photo')">📷 Photo</button>
+        <button class="composer-act-btn" onclick="openComposerWith('event')">📅 Event</button>
+      </div>
+    </div>
+
+    <!-- Feed tabs -->
+    <div class="feed-tabs">
+      <button class="feed-tab active" onclick="setFeedTab(this,'all')">All Posts</button>
+      <button class="feed-tab" onclick="setFeedTab(this,'prayer')">🙏 Prayers</button>
+      <button class="feed-tab" onclick="setFeedTab(this,'verse')">📖 Verses</button>
+      <button class="feed-tab" onclick="setFeedTab(this,'testimony')">🎉 Testimonies</button>
+      <button class="feed-tab" onclick="setFeedTab(this,'events')">📅 Events</button>
+    </div>
+
+    <div id="feed-posts"></div>
+  </div>
+
+  <!-- DISCOVER (swipe) page -->
+  <div id="page-swipe" class="page">
+    <div class="discover-header">
+      <h2>Discover</h2>
+      <button style="background:none;border:none;font-size:22px;cursor:pointer;" onclick="showToast('Filter settings coming soon!')">⚙️</button>
+    </div>
+    <div class="swipe-page">
+      <div class="swipe-filter" id="filter-row"></div>
+      <div class="card-stack" id="card-stack">
+        <div class="like-flash" id="like-flash">LIKE ♥</div>
+        <div class="nope-flash" id="nope-flash">NOPE</div>
+      </div>
+      <div class="card-actions">
+        <button class="act-btn btn-boost" onclick="showToast('✨ Boost your profile! (Premium)')">⚡</button>
+        <button class="act-btn btn-skip" onclick="doSkip()">✕</button>
+        <button class="act-btn btn-like" onclick="doLike()">♥</button>
+        <button class="act-btn btn-super" onclick="doSuper()">★</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGES page -->
+  <div id="page-matches" class="page">
+    <div class="messages-page">
+      <h2>Messages</h2>
+      <p class="section-label">New Matches</p>
+      <div class="new-matches-row" id="new-matches-row">
+        <p style="font-size:13px;color:var(--text3);padding:4px 0;">Like someone to get matches!</p>
+      </div>
+      <p class="section-label">Conversations</p>
+      <div class="convo-list" id="convo-list">
+        <div style="text-align:center;padding:32px 0;">
+          <div style="font-size:40px;margin-bottom:8px;">💬</div>
+          <div style="font-size:14px;color:var(--text3);">No conversations yet.<br>Start swiping to connect!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE page -->
+  <div id="page-profile" class="page">
+    <div class="profile-page-hdr">
+      <div class="prof-av" id="prof-av">😊</div>
+      <div class="prof-name" id="prof-name"></div>
+      <div class="prof-sub" id="prof-sub"></div>
+    </div>
+    <div class="prof-stats">
+      <div class="prof-stat"><div class="stat-n" id="stat-likes">0</div><div class="stat-l">Likes</div></div>
+      <div class="prof-stat"><div class="stat-n" id="stat-matches">0</div><div class="stat-l">Matches</div></div>
+      <div class="prof-stat"><div class="stat-n">82%</div><div class="stat-l">Profile</div></div>
+    </div>
+    <div class="prof-body">
+      <button class="premium-btn" onclick="showToast('✨ Premium launching soon!')">✨ Go Premium — Unlimited Likes</button>
+      <button class="edit-prof-btn">Edit Profile</button>
+      <div class="prof-section">
+        <h3>My Faith</h3>
+        <div class="prof-info-item"><span class="pii-icon">⛪</span><div><div class="pii-label">Church</div><div class="pii-val" id="pi-church">—</div></div></div>
+        <div class="prof-info-item"><span class="pii-icon">🙏</span><div><div class="pii-label">Church attendance</div><div class="pii-val">Every Sunday</div></div></div>
+        <div class="prof-info-item"><span class="pii-icon">📖</span><div><div class="pii-label">Favourite verse</div><div class="pii-val">Jeremiah 29:11</div></div></div>
+      </div>
+      <div class="prof-section">
+        <h3>About me</h3>
+        <div class="prof-info-item"><span class="pii-icon">📍</span><div><div class="pii-label">Location</div><div class="pii-val" id="pi-city">—</div></div></div>
+        <div class="prof-info-item"><span class="pii-icon">💍</span><div><div class="pii-label">Looking for</div><div class="pii-val" id="pi-intent">—</div></div></div>
+        <div class="prof-info-item"><span class="pii-icon">🎓</span><div><div class="pii-label">Education</div><div class="pii-val">University degree</div></div></div>
+      </div>
+      <div class="prof-section">
+        <h3>Settings</h3>
+        <div class="prof-info-item" style="cursor:pointer;" onclick="showToast('Coming soon!')"><span class="pii-icon">🔔</span><div><div class="pii-val">Notifications</div></div><span style="margin-left:auto;font-size:16px;color:var(--text3)">›</span></div>
+        <div class="prof-info-item" style="cursor:pointer;" onclick="showToast('Coming soon!')"><span class="pii-icon">🔒</span><div><div class="pii-val">Privacy</div></div><span style="margin-left:auto;font-size:16px;color:var(--text3)">›</span></div>
+        <div class="prof-info-item" style="cursor:pointer;" onclick="showToast('Coming soon!')"><span class="pii-icon">❓</span><div><div class="pii-val">Help & Support</div></div><span style="margin-left:auto;font-size:16px;color:var(--text3)">›</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Bar -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" id="tab-feed" onclick="switchTabByName('feed')"><span class="tab-icon">🌍</span><span class="tab-label">Community</span></button>
+    <button class="tab-btn" id="tab-swipe" onclick="switchTabByName('swipe')"><span class="tab-icon">🔥</span><span class="tab-label">Discover</span></button>
+    <button class="tab-btn" id="tab-matches" onclick="switchTabByName('matches')"><span class="tab-icon">💬</span><span class="tab-label">Messages</span><span class="tab-badge" id="msg-badge" style="display:none">0</span></button>
+    <button class="tab-btn" id="tab-profile" onclick="switchTabByName('profile')"><span class="tab-icon">😊</span><span class="tab-label">Profile</span></button>
+  </nav>
+</div>
+
+<!-- MATCH POPUP -->
+<div class="match-popup" id="match-popup">
+  <div style="font-size:44px;margin-bottom:10px;">🎉</div>
+  <h2>It's a Match!</h2>
+  <p id="match-popup-text">You both liked each other!</p>
+  <div class="match-avs">
+    <div class="match-av">🙏</div>
+    <div class="match-heart-sep">♥</div>
+    <div class="match-av" id="match-popup-av">😊</div>
+  </div>
+  <button class="mpop-btn primary" id="match-msg-btn">Send a Message</button>
+  <button class="mpop-btn sec" onclick="closeMatchPopup()">Keep Swiping</button>
+</div>
+
+<!-- CHAT MODAL -->
+<div class="chat-modal" id="chat-modal">
+  <div class="chat-hdr">
+    <button class="chat-back-btn" onclick="closeChat()">←</button>
+    <div class="chat-hdr-av" id="chat-av">😊</div>
+    <div class="chat-hdr-info">
+      <div class="cn" id="chat-name"></div>
+      <div class="cs" id="chat-status">● Online</div>
+    </div>
+    <div class="chat-hdr-acts">
+      <button class="chat-hdr-act" onclick="showToast('Voice call coming soon!')">📞</button>
+      <button class="chat-hdr-act" onclick="showToast('Video coming soon!')">📹</button>
+    </div>
+  </div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="chat-input-area">
+    <button class="chat-media-btn" onclick="showToast('Media coming soon!')">+</button>
+    <input class="chat-txt-inp" id="chat-inp" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChatMsg()">
+    <button class="chat-send" onclick="sendChatMsg()">➤</button>
+  </div>
+</div>
+
+<!-- COMPOSER MODAL -->
+<div class="composer-modal" id="composer-modal">
+  <div class="composer-sheet">
+    <button class="comp-close" onclick="closeComposer()">✕</button>
+    <h3>Create a post</h3>
+    <div class="composer-user-row">
+      <div class="composer-av" id="comp-av"></div>
+      <div>
+        <div style="font-weight:600;font-size:14px;color:var(--text)" id="comp-name"></div>
+        <select class="comp-privacy" id="comp-audience">
+          <option>🌍 Everyone</option>
+          <option>⛪ My church</option>
+          <option>📍 My city</option>
+          <option>❤️ Matches only</option>
+        </select>
+      </div>
+    </div>
+    <textarea class="comp-textarea" id="comp-text" placeholder="What's on your mind? Share a testimony, prayer request, or daily verse... 🙏"></textarea>
+    <div id="comp-verse-area" style="display:none;">
+      <input class="auth-input" style="margin-top:8px;" id="comp-verse-inp" placeholder="Type or paste a Bible verse...">
+    </div>
+    <div class="comp-toolbar">
+      <button class="comp-tool-btn" onclick="toggleVerseBox()"><span class="comp-tool-icon">📖</span><span class="comp-tool-label">Verse</span></button>
+      <button class="comp-tool-btn" onclick="showToast('Photo upload coming soon!')"><span class="comp-tool-icon">📷</span><span class="comp-tool-label">Photo</span></button>
+      <button class="comp-tool-btn" onclick="showToast('Feeling tag coming soon!')"><span class="comp-tool-icon">😊</span><span class="comp-tool-label">Feeling</span></button>
+      <button class="comp-tool-btn" onclick="showToast('Tag someone!')"><span class="comp-tool-icon">🏷️</span><span class="comp-tool-label">Tag</span></button>
+      <button class="comp-tool-btn" onclick="showToast('Location tagging soon!')"><span class="comp-tool-icon">📍</span><span class="comp-tool-label">Location</span></button>
+    </div>
+    <button class="comp-post-btn" onclick="submitPost()">Post to Community</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const firstNames=['Grace','Favour','Peace','Blessing','Faith','Joy','Hope','Mercy','Gloria','Esther','Ruth','Deborah','Miriam','Priscilla','Lydia','Charity','Patience','Comfort','Precious','Daniel','David','Emmanuel','Joshua','Samuel','Ezekiel','Caleb','Jonathan','Benjamin','Nathaniel','Solomon','Gideon','Moses','Isaiah','Jeremiah'];
+const lastNames=['Okafor','Adeyemi','Nwosu','Ibrahim','Okonkwo','Adeleke','Chukwu','Babatunde','Obi','Fashola','Nwachukwu','Abubakar','Eze','Olawale','Chidi','Balogun','Okorie','Adebayo'];
+const cities=['Lagos','Abuja','Port Harcourt','Ibadan','Enugu','Kano','Benin City','Kaduna'];
+const churches=['RCCG','Winners Chapel','Anglican','CAC','Mountain of Fire','Deeper Life','Catholic','Baptist','ECWA','Presbyterian'];
+const denoms=['Pentecostal','Baptist','Catholic','Anglican','Methodist','ECWA','CAC','Deeper Life'];
+const avatars=['😊','🙂','😄','🥰','😇','🙏','😃','🤗','🌟','✨'];
+const bios=['Seeking a God-fearing partner to build a home on the Word. Loves worship nights and jollof rice.','Deeply rooted in faith. Choir member for 8 years. Marriage-minded connection only.','My life verse is Proverbs 31. Nurse by profession, worshipper by calling.','Software engineer who loves the Lord more than code. Active in youth department.','I cook, I pray, I lead worship. Looking for my Boaz/Ruth.','Kingdom-focused. No time wasters. Let\'s build a home that glorifies God.','Sunday school teacher, fun, prayerful, and real. God-fearing and family-oriented.','Daughter/son of the Most High. Seeking someone who matches my faith walk.'];
+const reelGrads=['linear-gradient(135deg,#880e4f,#f06292)','linear-gradient(135deg,#6d28d9,#a78bfa)','linear-gradient(135deg,#0c4a6e,#38bdf8)','linear-gradient(135deg,#14532d,#4ade80)','linear-gradient(135deg,#7c2d12,#fb923c)','linear-gradient(135deg,#1e1b4b,#818cf8)','linear-gradient(135deg,#831843,#f9a8d4)'];
+const reelEmojis=['🙏','✝️','📖','🎶','🕊️','⛪','🌟'];
+const reelTexts=['Sunday Service','Morning Devotion','Worship Moment','Bible Study','Prayer Night','Choir Practice','Testimony Time'];
+
+let allUsers=[];
+for(let i=0;i<300;i++){
+  allUsers.push({id:i,name:firstNames[i%firstNames.length]+' '+lastNames[i%lastNames.length],age:Math.floor(Math.random()*18)+22,city:cities[Math.floor(Math.random()*cities.length)],church:churches[Math.floor(Math.random()*churches.length)],denom:denoms[Math.floor(Math.random()*denoms.length)],bio:bios[Math.floor(Math.random()*bios.length)],avatar:avatars[Math.floor(Math.random()*avatars.length)],online:Math.random()>.4,verified:Math.random()>.6,distance:Math.floor(Math.random()*80)+1});
+}
+
+let cardIndex=0,matches=[],chats={},currentChat=null,currentUser={};
+let selectedGender='',selectedChurch='',selectedIntent='';
+
+const feedPostsData=[
+  {id:0,name:'Joshua O.',city:'Lagos',emoji:'🤗',church:'Winners Chapel',text:'After 3 years of praying for a godly spouse I met my wife here on FaithConnect. Getting married in December 🎉 God is faithful. Don\'t give up!',likes:512,comments:48,time:'5h ago',type:'testimony'},
+  {id:1,name:'Faith K.',city:'Kaduna',emoji:'🥰',church:'RCCG',text:'To the single men here — the Proverbs 31 woman is ready. Are you the Proverbs 31 man she\'s waiting for?',likes:203,comments:31,time:'3h ago',type:'all',verse:'"He who finds a wife finds what is good and receives favour from the Lord." — Prov 18:22'},
+  {id:2,name:'David A.',city:'Abuja',emoji:'😇',church:'Deeper Life',text:'Reminder to all brothers and sisters: your standards in a partner should match your standards in your prayer life. Don\'t settle!',likes:112,comments:19,time:'15m ago',type:'all',verse:'"Delight yourself in the Lord and he will give you the desires of your heart." — Psalm 37:4'},
+  {id:3,name:'Peace N.',city:'Enugu',emoji:'🙂',church:'Catholic',text:'🙏 Please pray for my family as we go through a difficult season. God is our anchor and I believe He will show up.',likes:89,comments:24,time:'1h ago',type:'prayer'},
+  {id:4,name:'Emmanuel B.',city:'Port Harcourt',emoji:'😄',church:'Baptist',text:'Looking for accountability partners to do a 21-day Daniel fast starting Monday. Drop a comment if you\'re interested!',likes:67,comments:41,time:'2h ago',type:'all',hasImg:true},
+  {id:5,name:'Grace O.',city:'Lagos',emoji:'😊',church:'RCCG',text:'Just came back from a powerful Midweek service. The Word today was on purpose and timing — God\'s timing is always perfect! 🙌',likes:47,comments:12,time:'2m ago',type:'all'},
+  {id:6,name:'Caleb M.',city:'Ibadan',emoji:'😃',church:'Anglican',text:'TESTIMONY: God provided a new job this week after 8 months of waiting and trusting. His faithfulness is unending. Share your testimony below! 🎉',likes:298,comments:55,time:'6h ago',type:'testimony'},
+  {id:7,name:'Lydia E.',city:'Lagos',emoji:'✨',church:'CAC',text:'"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future." Jeremiah 29:11\n\nThis verse kept me going this week. Which verse is encouraging YOU today?',likes:156,comments:29,time:'4h ago',type:'verse',verse:'"For I know the plans I have for you," declares the Lord. — Jer 29:11'},
+];
+
+const eventsData=[
+  {day:'19',mon:'APR',name:'Singles Hangout – Lagos',loc:'Victoria Island, Lagos'},
+  {day:'26',mon:'APR',name:'Couples Prayer Night',loc:'RCCG City of David, Abuja'},
+  {day:'3',mon:'MAY',name:'Faith & Love Conference',loc:'Winners Chapel, PH'},
+];
+
+let userPosts=[];
+let likedPosts={};
+let currentFeedTab='all';
+let goingEvents={};
+
+// ===== AUTH STEPS =====
+function selectGender(el,val){
+  document.querySelectorAll('.gender-pill').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedGender=val;
+}
+function selectChurch(el,val){
+  document.querySelectorAll('.church-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedChurch=val;
+}
+function selectIntent(el,val){
+  document.querySelectorAll('#step3 .church-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedIntent=val;
+}
+function goStep(n){
+  if(n===2){
+    const name=document.getElementById('auth-name').value.trim();
+    const city=document.getElementById('auth-city').value;
+    if(!name||!city||!selectedGender){showToast('Please fill all fields');return;}
+  }
+  if(n===3&&!selectedChurch){showToast('Please select your church');return;}
+  document.querySelectorAll('.auth-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+}
+function doLogin(){
+  if(!selectedIntent){showToast('Please select your intention');return;}
+  currentUser={name:document.getElementById('auth-name').value.trim(),age:document.getElementById('auth-age').value||'25',city:document.getElementById('auth-city').value,gender:selectedGender,church:selectedChurch,intent:selectedIntent};
+  document.getElementById('auth-screen').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('header-av').textContent=currentUser.name[0].toUpperCase();
+  document.getElementById('feed-user-av').textContent=currentUser.name[0].toUpperCase();
+  document.getElementById('comp-av').textContent=currentUser.name[0].toUpperCase();
+  document.getElementById('comp-name').textContent=currentUser.name;
+  document.getElementById('prof-name').textContent=currentUser.name;
+  document.getElementById('prof-sub').textContent=currentUser.city+' · '+currentUser.church;
+  document.getElementById('pi-church').textContent=currentUser.church;
+  document.getElementById('pi-city').textContent=currentUser.city;
+  document.getElementById('pi-intent').textContent=currentUser.intent;
+  renderReels();
+  renderFeed();
+  renderSwipeFilters();
+  renderCards();
+  startSimulation();
+}
+
+// ===== REELS =====
+function renderReels(){
+  const row=document.getElementById('reels-row');
+  row.innerHTML=`<div class="reel-item add-reel" onclick="showToast('Add your reel coming soon!')"><div class="reel-thumb"><div class="reel-bg">＋</div></div><div class="reel-label">Add yours</div></div>`;
+  for(let i=0;i<8;i++){
+    const u=allUsers[i];
+    row.innerHTML+=`<div class="reel-item" onclick="showToast('Reels player coming soon!')"><div class="reel-thumb" style="background:${reelGrads[i%reelGrads.length]}"><div class="reel-overlay"></div><div class="reel-play">▶</div><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:36px;">${reelEmojis[i%reelEmojis.length]}</div><div class="reel-views">${Math.floor(Math.random()*5+1)}.${Math.floor(Math.random()*9)}k</div></div><div class="reel-label">${u.name.split(' ')[0]}</div></div>`;
+  }
+}
+
+// ===== FEED =====
+function setFeedTab(el,tab){
+  document.querySelectorAll('.feed-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  currentFeedTab=tab;
+  renderFeedPosts();
+}
+
+function renderFeed(){
+  renderFeedPosts();
+  // Events strip after posts
+}
+
+function renderFeedPosts(){
+  const container=document.getElementById('feed-posts');
+  container.innerHTML='';
+
+  // Events strip
+  if(currentFeedTab==='all'||currentFeedTab==='events'){
+    let evHtml=`<div class="event-strip"><h4>⚡ Upcoming Events Near You</h4>`;
+    eventsData.forEach((ev,i)=>{
+      const going=goingEvents[i];
+      evHtml+=`<div class="event-item"><div class="event-date-box"><div class="ev-day">${ev.day}</div><div class="ev-mon">${ev.mon}</div></div><div class="event-info"><div class="ev-name">${ev.name}</div><div class="ev-loc">📍 ${ev.loc}</div></div><button class="event-going-btn ${going?'going':''}" onclick="toggleGoing(${i},this)">${going?'✓ Going':'Going?'}</button></div>`;
+    });
+    evHtml+='</div>';
+    container.innerHTML+=evHtml;
+  }
+
+  // Prayer request highlight
+  if(currentFeedTab==='prayer'||currentFeedTab==='all'){
+    container.innerHTML+=`<div class="prayer-card"><div class="prayer-title">🙏 Community Prayer Wall</div><div class="prayer-text">Submit a prayer request and let the community stand in agreement with you. "Again I say to you, if two of you agree on earth about anything they ask, it will be done." — Matt 18:19</div><button class="prayer-btn" onclick="openComposerWith('prayer')">Add Prayer Request</button></div>`;
+  }
+
+  // User posts first
+  [...userPosts].reverse().forEach((p,i)=>{ container.innerHTML+=buildPostCard(p,-(i+1),true); });
+
+  // Feed posts filtered
+  const filtered=currentFeedTab==='all'?feedPostsData:feedPostsData.filter(p=>p.type===currentFeedTab||p.type==='all');
+  filtered.forEach(p=>{ container.innerHTML+=buildPostCard(p,p.id,false); });
+}
+
+function buildPostCard(p,idx,isUser){
+  const liked=likedPosts[idx];
+  return `<div class="post-card fade-up">
+    <div class="post-header">
+      <div class="post-av">${p.emoji}</div>
+      <div class="post-info">
+        <div class="post-name">${p.name}${p.verified?'<span class="post-verified">✔</span>':''}</div>
+        <div class="post-meta">${p.church} · ${p.city} · ${p.time||'just now'}</div>
+      </div>
+      <button class="post-more-btn" onclick="showToast('Options coming soon!')">···</button>
+    </div>
+    <div class="post-body">
+      ${p.text}
+      ${p.verse?`<div class="post-verse">${p.verse}</div>`:''}
+    </div>
+    ${p.hasImg?`<div class="post-img-block">🙏</div>`:''}
+    <div class="post-reactions-row">
+      <div class="post-reactions-left">
+        <div class="reaction-emojis"><div class="reaction-emoji">❤️</div><div class="reaction-emoji">🙏</div><div class="reaction-emoji">🔥</div></div>
+        <span>${p.likes} reactions</span>
+      </div>
+      <span style="font-size:12px;color:var(--text3)">${p.comments||0} comments</span>
+    </div>
+    <div class="post-actions">
+      <button class="post-act-btn ${liked?'liked':''}" onclick="toggleLike(this,${idx})">♥ ${liked?'Liked':'Like'}</button>
+      <button class="post-act-btn" onclick="showToast('Comments coming soon!')">💬 Comment</button>
+      <button class="post-act-btn" onclick="showToast('Shared! 🙏')">↗ Share</button>
+    </div>
+  </div>`;
+}
+
+function toggleLike(btn,idx){
+  if(!likedPosts[idx]){
+    likedPosts[idx]=true;
+    const allPosts=[...feedPostsData,...userPosts.map((p,i)=>({...p,id:-(i+1)}))];
+    const p=allPosts.find(x=>x.id===idx);
+    if(p) p.likes++;
+    btn.classList.add('liked');
+    btn.textContent='♥ Liked';
+  } else {
+    likedPosts[idx]=false;
+    const allPosts=[...feedPostsData,...userPosts.map((p,i)=>({...p,id:-(i+1)}))];
+    const p=allPosts.find(x=>x.id===idx);
+    if(p) p.likes--;
+    btn.classList.remove('liked');
+    btn.textContent='♥ Like';
+  }
+}
+
+function toggleGoing(i,btn){
+  goingEvents[i]=!goingEvents[i];
+  btn.classList.toggle('going');
+  btn.textContent=goingEvents[i]?'✓ Going':'Going?';
+  showToast(goingEvents[i]?'You\'re going! 🎉':'Removed from going');
+}
+
+// ===== COMPOSER =====
+function openComposer(){
+  document.getElementById('composer-modal').classList.add('show');
+  setTimeout(()=>document.getElementById('comp-text').focus(),200);
+}
+function openComposerWith(type){
+  openComposer();
+  if(type==='prayer') document.getElementById('comp-text').placeholder='Write your prayer request... The community will stand with you 🙏';
+  if(type==='verse'){document.getElementById('comp-text').placeholder='Share a verse that\'s been speaking to you...';toggleVerseBox();}
+  if(type==='photo') showToast('Photo upload coming soon!');
+  if(type==='event') document.getElementById('comp-text').placeholder='Share an upcoming church event or gathering...';
+}
+function closeComposer(){document.getElementById('composer-modal').classList.remove('show');}
+function toggleVerseBox(){
+  const va=document.getElementById('comp-verse-area');
+  va.style.display=va.style.display==='none'?'block':'none';
+}
+function submitPost(){
+  const text=document.getElementById('comp-text').value.trim();
+  const verseInp=document.getElementById('comp-verse-inp').value.trim();
+  if(!text){showToast('Please write something first!');return;}
+  const newPost={id:-(userPosts.length+1),name:currentUser.name,city:currentUser.city,emoji:'😊',church:currentUser.church,text,likes:0,comments:0,time:'just now',type:'all',verse:verseInp||null,verified:false};
+  userPosts.push(newPost);
+  closeComposer();
+  document.getElementById('comp-text').value='';
+  document.getElementById('comp-verse-inp').value='';
+  document.getElementById('comp-verse-area').style.display='none';
+  renderFeedPosts();
+  showToast('Posted to Community! 🙏');
+}
+
+// ===== SWIPE FILTERS =====
+function renderSwipeFilters(){
+  const row=document.getElementById('filter-row');
+  const filters=[{label:'All',val:'all'},{label:'Lagos',val:'Lagos'},{label:'Abuja',val:'Abuja'},{label:`⛪ ${currentUser.church}`,val:currentUser.church},{label:'RCCG',val:'RCCG'},{label:'Winners',val:'Winners Chapel'},{label:'Catholic',val:'Catholic'},{label:'Deeper Life',val:'Deeper Life'},{label:'Baptist',val:'Baptist'}];
+  row.innerHTML=filters.map((f,i)=>`<div class="filter-chip ${i===0?'active':''}" onclick="setFilter(this,'${f.val}')">${f.label}</div>`).join('');
+}
+let activeFilter='all';
+function setFilter(el,val){
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter=val;
+  cardIndex=0;
+  renderCards();
+  showToast('Filtering by: '+val);
+}
+
+// ===== CARDS =====
+function getFilteredUsers(){
+  if(activeFilter==='all') return allUsers;
+  return allUsers.filter(u=>u.city===activeFilter||u.church===activeFilter||u.denom===activeFilter);
+}
+function renderCards(){
+  const stack=document.getElementById('card-stack');
+  stack.querySelectorAll('.profile-card').forEach(c=>c.remove());
+  const pool=getFilteredUsers();
+  for(let i=0;i<3;i++){
+    const u=pool[(cardIndex+i)%pool.length];
+    stack.appendChild(buildCard(u,i));
+  }
+}
+function buildCard(u,pos){
+  const card=document.createElement('div');
+  card.className='profile-card '+(pos===0?'front':pos===1?'back':'back2');
+  card.dataset.uid=u.id;
+  const grads=['linear-gradient(135deg,#f8bbd0,#fce4ec,#e8d5f0)','linear-gradient(135deg,#fce4ec,#ffd0e8,#e1f5ee)','linear-gradient(135deg,#e8d5f0,#fce4ec,#fff9e3)','linear-gradient(135deg,#fff9e3,#fce4ec,#f8bbd0)'];
+  const grad=grads[u.id%grads.length];
+  card.innerHTML=`
+    <div class="card-photo-ph" style="background:${grad}">${u.avatar}</div>
+    ${u.verified?'<div class="card-verified">✔ Verified</div>':''}
+    <div class="card-online-badge"><span class="online-dot" style="background:${u.online?'#22c55e':'#f59e0b'}"></span>${u.online?'Online':'Today'}</div>
+    <div class="card-body">
+      <div><span class="card-name">${u.name}</span><span class="card-age">, ${u.age}</span></div>
+      <div class="card-loc">📍 ${u.city} · ${u.distance}km away</div>
+      <div class="card-tags">
+        <span class="ctag faith">✝ ${u.denom}</span>
+        <span class="ctag church">⛪ ${u.church}</span>
+        <span class="ctag intent">💍 Marriage-minded</span>
+      </div>
+      <div class="card-bio">${u.bio}</div>
+    </div>`;
+  return card;
+}
+function doLike(){
+  const front=document.querySelector('.profile-card.front');
+  if(!front) return;
+  showFlash('like');
+  front.classList.add('swiped-right');
+  const pool=getFilteredUsers();
+  const u=pool[cardIndex%pool.length];
+  cardIndex++;
+  if(Math.random()<0.4){addMatch(u);setTimeout(()=>showMatchPopup(u),420);}
+  setTimeout(renderCards,360);
+  document.getElementById('stat-likes').textContent=parseInt(document.getElementById('stat-likes').textContent||0)+1;
+}
+function doSkip(){
+  const front=document.querySelector('.profile-card.front');
+  if(!front) return;
+  showFlash('nope');
+  front.classList.add('swiped-left');
+  cardIndex++;
+  setTimeout(renderCards,360);
+}
+function doSuper(){
+  const front=document.querySelector('.profile-card.front');
+  if(!front) return;
+  showFlash('like');
+  front.classList.add('swiped-right');
+  const pool=getFilteredUsers();
+  const u=pool[cardIndex%pool.length];
+  cardIndex++;
+  addMatch(u);
+  setTimeout(()=>showMatchPopup(u),420);
+  setTimeout(renderCards,360);
+}
+function showFlash(t){
+  const el=document.getElementById(t==='like'?'like-flash':'nope-flash');
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),600);
+}
+
+// ===== MATCHES =====
+function addMatch(u){
+  if(matches.find(m=>m.id===u.id)) return;
+  matches.push(u);
+  chats[u.id]=[{from:'them',text:`Hello ${currentUser.name}! 👋 God bless you.`,time:now()}];
+  renderMatchesTab();
+  document.getElementById('stat-matches').textContent=matches.length;
+  updateMsgBadge();
+}
+function renderMatchesTab(){
+  const row=document.getElementById('new-matches-row');
+  row.innerHTML=matches.length===0?'<p style="font-size:13px;color:var(--text3);padding:4px 0;">Like someone to get matches!</p>':'';
+  matches.slice().reverse().forEach(u=>{
+    row.innerHTML+=`<div class="match-circle-item" onclick="openChat(${u.id})"><div class="match-ring new-"><div class="match-ring-inner">${u.avatar}</div></div><div class="match-nm">${u.name.split(' ')[0]}</div></div>`;
+  });
+  const list=document.getElementById('convo-list');
+  if(matches.length===0){list.innerHTML='<div style="text-align:center;padding:32px 0;"><div style="font-size:40px;margin-bottom:8px;">💬</div><div style="font-size:14px;color:var(--text3);">No conversations yet.<br>Start swiping to connect!</div></div>';return;}
+  list.innerHTML='';
+  matches.slice().reverse().forEach(u=>{
+    const msgs=chats[u.id]||[];
+    const last=msgs[msgs.length-1];
+    const unread=msgs.filter(m=>m.from==='them'&&!m.read).length;
+    list.innerHTML+=`<div class="convo-item" onclick="openChat(${u.id})"><div class="convo-av">${u.avatar}${u.online?'<span class="convo-on"></span>':''}</div><div class="convo-info"><div class="convo-name-row"><span class="convo-name">${u.name}</span><span class="convo-time">${last?last.time:''}</span></div><div class="convo-preview ${unread?'unread':''}">${last?(last.from==='me'?'You: ':'')+last.text:'Say hello!'}</div></div>${unread?`<span class="unread-badge">${unread}</span>`:''}</div>`;
+  });
+}
+function updateMsgBadge(){
+  const unread=Object.entries(chats).reduce((acc,[,msgs])=>acc+msgs.filter(m=>m.from==='them'&&!m.read).length,0);
+  const badge=document.getElementById('msg-badge');
+  if(unread>0){badge.style.display='flex';badge.textContent=unread>9?'9+':unread;}
+  else{badge.style.display='none';}
+}
+
+// ===== MATCH POPUP =====
+function showMatchPopup(u){
+  document.getElementById('match-popup-text').textContent=`You and ${u.name.split(' ')[0]} liked each other!`;
+  document.getElementById('match-popup-av').textContent=u.avatar;
+  document.getElementById('match-msg-btn').onclick=()=>{closeMatchPopup();switchTabByName('matches');openChat(u.id);};
+  document.getElementById('match-popup').classList.add('show');
+}
+function closeMatchPopup(){document.getElementById('match-popup').classList.remove('show');}
+
+// ===== CHAT =====
+function openChat(uid){
+  const u=matches.find(m=>m.id===uid);
+  if(!u) return;
+  currentChat=uid;
+  if(chats[uid]) chats[uid].forEach(m=>m.read=true);
+  document.getElementById('chat-name').textContent=u.name;
+  document.getElementById('chat-av').textContent=u.avatar;
+  document.getElementById('chat-status').textContent=u.online?'● Online':'● Last seen today';
+  document.getElementById('chat-status').style.color=u.online?'#22c55e':'var(--text3)';
+  renderChatMsgs();
+  document.getElementById('chat-modal').classList.add('show');
+  updateMsgBadge();
+  renderMatchesTab();
+}
+function closeChat(){document.getElementById('chat-modal').classList.remove('show');currentChat=null;}
+function renderChatMsgs(){
+  const msgs=chats[currentChat]||[];
+  const box=document.getElementById('chat-msgs');
+  box.innerHTML='<div class="msg-date-sep">Today</div>';
+  msgs.forEach(m=>{
+    if(m.from==='me') box.innerHTML+=`<div class="msg-bub msg-out">${m.text}</div><div class="msg-time r">${m.time}</div>`;
+    else box.innerHTML+=`<div class="msg-bub msg-in">${m.text}</div><div class="msg-time">${m.time}</div>`;
+  });
+  box.scrollTop=box.scrollHeight;
+}
+function sendChatMsg(){
+  const inp=document.getElementById('chat-inp');
+  const text=inp.value.trim();
+  if(!text||!currentChat) return;
+  chats[currentChat].push({from:'me',text,time:now(),read:true});
+  inp.value='';
+  renderChatMsgs();
+  const box=document.getElementById('chat-msgs');
+  const t=document.createElement('div');
+  t.className='typing-bub';
+  t.innerHTML='<div class="tdot"></div><div class="tdot"></div><div class="tdot"></div>';
+  box.appendChild(t);
+  box.scrollTop=box.scrollHeight;
+  const replies=['Amen! God bless you too 🙏','That\'s so true! The Lord is faithful.','Haha, you\'re so real 😊 I love that.','Yes! Let\'s definitely keep in touch.','I\'ve been praying about that too.','Wow, same! Isn\'t God amazing?','I agree completely ✝','Can we talk more? I\'d love to know your thoughts.','God\'s timing is perfect, I believe that.','That verse means so much to me too 📖'];
+  setTimeout(()=>{
+    t.remove();
+    const u=matches.find(m=>m.id===currentChat);
+    chats[currentChat].push({from:'them',text:replies[Math.floor(Math.random()*replies.length)],time:now(),read:true});
+    renderChatMsgs();
+  },1200+Math.random()*800);
+}
+
+// ===== TAB NAV =====
+function switchTabByName(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='matches') renderMatchesTab();
+}
+
+// ===== SIMULATION =====
+function startSimulation(){
+  setInterval(()=>{
+    if(matches.length>0&&!currentChat){
+      const u=matches[Math.floor(Math.random()*matches.length)];
+      const msgs=['Are you there? 🙏','God bless your day!','How was service today?','Have you read Psalm 91? ✝','I\'ve been thinking about our conversation 😊','Just finished my quiet time. Morning!'];
+      if(!chats[u.id]) chats[u.id]=[];
+      chats[u.id].push({from:'them',text:msgs[Math.floor(Math.random()*msgs.length)],time:now(),read:false});
+      renderMatchesTab();
+      updateMsgBadge();
+    }
+  },9000);
+}
+
+// ===== UTILS =====
+function now(){const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+</script>
+</body>
+</html>
